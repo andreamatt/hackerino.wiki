@@ -32,7 +32,7 @@ Usare `git rebase branch_1`  nel `branch_2` **solo se** ci si trova in uno dei s
 
 5. Se si vuole pushare il branch feature (**NON NECESSARIO E PURE BRUTTO**):
 
-   ```sh
+   ```bash
    # La prima volta
    git push -u origin nome_feature
    # Successivi push
@@ -42,7 +42,7 @@ Usare `git rebase branch_1`  nel `branch_2` **solo se** ci si trova in uno dei s
 6. Finita la feature:
   - Aggiornare develop
 
-    ```sh
+    ```bash
     git checkout nome_feature
     git rebase -i develop
     ```
@@ -50,7 +50,7 @@ Usare `git rebase branch_1`  nel `branch_2` **solo se** ci si trova in uno dei s
 
   - Applicare merge a develop
 
-    ```sh
+    ```bash
     git checkout develop
     git pull --rebase
     git merge --ff-only nome_feature
@@ -72,7 +72,7 @@ Usare `git rebase branch_1`  nel `branch_2` **solo se** ci si trova in uno dei s
 Dopo un po di feature, si è pronti per una release
 1. creare branch release/x.y da develop, pusharlo al remoto
 
-   ```sh
+   ```bash
    git checkout develop
    git checkout -b release/x.y
    git push -u origin release/x.y
@@ -84,7 +84,7 @@ Dopo un po di feature, si è pronti per una release
 
 4. Merge su master (NON Fast-Forward): 
 
-   ```sh
+   ```bash
    git checkout master
    git pull --rebase
    git merge release/x.y --no-ff -m "Release x.y"
@@ -93,14 +93,14 @@ Dopo un po di feature, si è pronti per una release
 
 5. Aggiungere Release tag:
 
-   ```sh
+   ```bash
    git tag -a vx.y -m "Release x.y"
    git push origin vx.y
    ```
 
 6. Merge su develop (NON FF):
 
-   ```sh
+   ```bash
    git checkout develop
    git pull --rebase
    git merge release/x.y --no-ff -m "Release x.y"
@@ -121,7 +121,7 @@ Dopo un po di feature, si è pronti per una release
 
 1. creare branch hotfix x.y.z: 
 
-   ```sh
+   ```bash
    git checkout master
    git checkout -b hotfix/x.y.z
    git push -u origin hotfix/x.y.z
@@ -131,7 +131,7 @@ Dopo un po di feature, si è pronti per una release
 
 3. Merge su master
 
-   ```sh
+   ```bash
    git checkout master
    git pull --rebase
    git merge --no-ff hotfix/x.y.z -m "Hotfix x.y.z, fixato ...."
@@ -140,14 +140,14 @@ Dopo un po di feature, si è pronti per una release
 
 4. Aggiungere **TAG**:
 
-   ```sh
+   ```bash
    git tag -a vx.y.z -m "Hotfix x.y.z"
    git push origin vx.y.z
    ```
 
 5. Merge su develop
 
-   ```sh
+   ```bash
    git checkout develop
    git pull --rebase
    git merge --no-ff hotfix/x.y.z -m "Hotfix x.y.z, fixato ...."
