@@ -117,7 +117,7 @@ Dopo un po di feature, si è pronti per una release
 
 #### Come fare hotfix:
 
-** Durante la fase di *RELEASE* non si fanno *HOTFIX* **
+**Durante la fase di _RELEASE_ non si fanno _HOTFIX_**
 
 1. creare branch hotfix x.y.z: 
 
