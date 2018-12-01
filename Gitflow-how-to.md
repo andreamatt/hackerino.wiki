@@ -41,7 +41,7 @@ Usare `git rebase branch_1`  nel `branch_2` **solo se** ci si trova in uno dei s
 
 6. Finita la feature:
   - Aggiornare develop
-
+  - Fare rebase rispetto a develop
     ```bash
     git checkout nome_feature
     git rebase -i develop
